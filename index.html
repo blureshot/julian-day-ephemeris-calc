@@ -26,12 +26,12 @@
       </div>
       <label>Calendar
         <select id="calendar" name="calendar">
-          <option value="auto">Julian before 1582 Oct 15, Gregorian after (Meeus)</option>
-          <option value="gregorian">Proleptic Gregorian for all dates</option>
-          <option value="julian">Julian for all dates</option>
+          <option value="auto">Julian to 1582, then Gregorian</option>
+          <option value="gregorian">Proleptic Gregorian</option>
+          <option value="julian">Julian only</option>
         </select>
       </label>
-      <p class="hint">Years use astronomical numbering: 0 is 1 BC, -1 is 2 BC.</p>
+      <p class="hint">Default: Julian calendar up to 1582 October 4, Gregorian from October 15. Years use astronomical numbering: 0 is 1 BC, -1 is 2 BC.</p>
     </fieldset>
     <fieldset>
       <legend>Time, UTC</legend>

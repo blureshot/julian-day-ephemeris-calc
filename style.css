@@ -40,4 +40,5 @@ button:disabled{opacity:.5;cursor:not-allowed}
   h1{font-size:1.4rem}
   .table .row{grid-template-columns:minmax(0,1fr)}
   .table .row span:first-child{color:#64748b;font-size:.84rem}
+  .big strong{font-size:1rem}
 }
