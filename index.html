@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julian Day, MJD and Sidereal Time Calculator (Meeus)</title>
+<meta name="description" content="Convert a UTC date and time to Julian Day, Modified Julian Day, Greenwich and local sidereal time, plus the Sun's right ascension, declination and altitude, using the standard Meeus formulas. Runs in the browser.">
+<link rel="canonical" href="https://blureshot.github.io/julian-day-ephemeris-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23312e81'/%3E%3Ccircle cx='8' cy='8' r='3.5' fill='%23fbbf24'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Julian Day and sidereal time calculator</h1>
+  <p class="lead">Enter a date and time in UTC and a place on Earth. The page returns the Julian Day, Modified Julian Day, Greenwich and local mean sidereal time and the apparent position of the Sun, computed with the formulas from Jean Meeus, <cite>Astronomical Algorithms</cite>. Everything runs in your browser.</p>
+</header>
+
+<main class="grid">
+  <form id="form" class="card" autocomplete="off">
+    <fieldset>
+      <legend>Date, UTC</legend>
+      <div class="three">
+        <label>Year<input id="year" name="year" inputmode="numeric"></label>
+        <label>Month<input id="month" name="month" inputmode="numeric"></label>
+        <label>Day<input id="day" name="day" inputmode="numeric"></label>
+      </div>
+      <label>Calendar
+        <select id="calendar" name="calendar">
+          <option value="auto">Julian before 1582 Oct 15, Gregorian after (Meeus)</option>
+          <option value="gregorian">Proleptic Gregorian for all dates</option>
+          <option value="julian">Julian for all dates</option>
+        </select>
+      </label>
+      <p class="hint">Years use astronomical numbering: 0 is 1 BC, -1 is 2 BC.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Time, UTC</legend>
+      <div class="three">
+        <label>Hour<input id="hour" name="hour" inputmode="numeric"></label>
+        <label>Minute<input id="minute" name="minute" inputmode="numeric"></label>
+        <label>Second<input id="second" name="second" inputmode="decimal"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Observer</legend>
+      <div class="two">
+        <label>Longitude, degrees <small>east +</small><input id="longitude" name="longitude" inputmode="decimal"></label>
+        <label>Latitude, degrees <small>north +</small><input id="latitude" name="latitude" inputmode="decimal"></label>
+      </div>
+      <p class="hint">Only LST and the Sun's altitude and azimuth depend on the place.</p>
+    </fieldset>
+    <div class="actions">
+      <button type="button" id="now">Now</button>
+      <button type="button" id="copy">Copy text</button>
+      <button type="button" id="md">Download Markdown</button>
+      <button type="button" id="reset" class="ghost">J2000.0</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </form>
+
+  <section class="card" aria-live="polite">
+    <ul class="errors" id="errors"></ul>
+    <div class="big">
+      <div><span>Julian Day</span><strong id="jd"></strong></div>
+      <div><span>MJD</span><strong id="mjd"></strong></div>
+      <div><span>GMST</span><strong id="gmst"></strong></div>
+      <div><span>LST</span><strong id="lst"></strong></div>
+    </div>
+    <div class="table" id="table"></div>
+    <h2>JD to calendar date</h2>
+    <div class="two">
+      <label>Julian Day or MJD<input id="jdIn" inputmode="decimal" placeholder="2451545.0"></label>
+      <label>Input is
+        <select id="jdKind"><option value="jd">JD</option><option value="mjd">MJD</option></select>
+      </label>
+    </div>
+    <p class="inverse" id="inverse"></p>
+  </section>
+</main>
+
+<section class="notes">
+  <h2>Formulas</h2>
+  <ul>
+    <li><b>Julian Day</b>: Meeus chapter 7. Dates before 1582 October 15 are read in the Julian calendar unless you pick the proleptic Gregorian option. JD 0 is -4712 January 1 at 12:00.</li>
+    <li><b>MJD</b> = JD - 2400000.5, so MJD 0 is 1858 November 17 at 0h.</li>
+    <li><b>GMST</b>: Meeus formula 12.4, θ0 = 280.46061837 + 360.98564736629 (JD - 2451545) + 0.000387933 T² - T³ / 38710000, with T in Julian centuries from J2000.0. This is mean sidereal time; apparent sidereal time adds the nutation in right ascension, under 1.2 seconds.</li>
+    <li><b>LST</b> = GMST + east longitude.</li>
+    <li><b>Sun</b>: the low accuracy method of Meeus chapter 25, good to about 0.01 degree. It is written for dynamical time; feeding it UT shifts the Sun by well under that in recent centuries. Altitude is geometric, without refraction.</li>
+  </ul>
+  <p class="warn">Checked against the worked examples in the book: 1957 October 4.81 gives JD 2436116.31, 1987 April 10 at 0h UT gives GMST 13h 10m 46.3668s, and 1992 October 13.0 gives a solar declination of -7.78507 degrees. The test suite in the repository runs these and more.</p>
+  <p class="src">Source code, tests and the same math as a Node module: <a href="https://github.com/blureshot/julian-day-ephemeris-calc">github.com/blureshot/julian-day-ephemeris-calc</a> (MIT).</p>
+  <p class="src">If you work with birth charts, <a class="cta" href="https://natalchat.com/?utm_source=github&amp;utm_campaign=julian-day-calc">NatalChat</a> builds a natal chart from a birth date, time and place and answers questions about it in a chat.</p>
+</section>
+
+<script src="astro.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

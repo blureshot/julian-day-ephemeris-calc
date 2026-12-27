@@ -1,0 +1,10 @@
+{
+  "name": "julian-day-ephemeris-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Julian Day, Modified Julian Day, Greenwich and local sidereal time and solar declination from a UTC date, time and longitude (Meeus formulas)",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
