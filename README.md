@@ -73,6 +73,28 @@ console.log(A.hms(A.lst(jd, -77.0656), 4)); // local sidereal time at 77.0656° 
 console.log(A.sun(jd).declination);
 ```
 
+## Command line
+
+Node 18 or newer, no dependencies. Install with Homebrew:
+
+```sh
+brew install blureshot/tap/julian-day-ephemeris-calc
+julian-day 2000-01-01T12:00
+julian-day 1957-10-04T19:26:24 --lon -77.0 --lat 38.9 --md
+julian-day --jd 2451545
+julian-day now --lon 30.5
+```
+
+Or run it from a clone:
+
+```sh
+git clone https://github.com/blureshot/julian-day-ephemeris-calc
+cd julian-day-ephemeris-calc
+node bin/julian-day.js --help
+```
+
+`julian-day --help` lists every option.
+
 ## Tests
 
 ```
